@@ -61,15 +61,15 @@
         <div class="capture-grid">
           <form class="capture-form" data-whatsapp-form data-intent="anunciar" aria-label="Anunciar imóvel">
             <h3>Anunciar imóvel</h3>
-            <label>Seu nome <input name="nome" required autocomplete="name"></label>
+            <label>Seu nome <input name="nome" required minlength="2" maxlength="80" autocomplete="name" autocapitalize="words" placeholder="Ex.: Maria Silva"></label>
             <label>Tipo de imóvel
               <select name="tipo" required><option value="">Selecione</option><option>Casa</option><option>Apartamento</option><option>Sala/loja comercial</option><option>Galpão</option><option>Terreno/área</option><option>Outro</option></select>
             </label>
-            <label>Bairro/região em Manaus <input name="bairro" required></label>
+            <label>Bairro/região em Manaus <input name="bairro" required minlength="2" maxlength="80" autocomplete="address-level3" autocapitalize="words" placeholder="Ex.: Ponta Negra"></label>
             <label>Objetivo
               <select name="objetivo" required><option value="">Selecione</option><option>Vender</option><option>Alugar</option><option>Vender ou alugar</option></select>
             </label>
-            <label>Valor pretendido (opcional) <input name="valor" inputmode="decimal" placeholder="Ex.: R$ 850.000"></label>
+            <label>Valor pretendido (opcional) <input name="valor" type="text" data-currency inputmode="decimal" autocomplete="off" placeholder="R$ 0,00"><small>Digite só números. Ex.: 850000 vira R$ 850.000,00.</small></label>
             <label>Detalhes rápidos <textarea name="detalhes" rows="3" placeholder="Área, quartos, vagas, diferenciais..."></textarea></label>
             <label class="consent"><input type="checkbox" name="consentimento" required> Autorizo a Nexo a me contatar sobre este imóvel.</label>
             <button class="button button-gold" type="submit">Enviar pelo WhatsApp</button>
@@ -77,12 +77,12 @@
           <form class="capture-form" id="avaliacao" data-whatsapp-form data-intent="avaliacao" aria-label="Solicitar avaliação">
             <h3>Avaliação do imóvel</h3>
             <p>Quer saber quanto vale antes de anunciar? Envie os dados básicos e a Nexo retorna com os próximos passos.</p>
-            <label>Seu nome <input name="nome" required autocomplete="name"></label>
+            <label>Seu nome <input name="nome" required minlength="2" maxlength="80" autocomplete="name" autocapitalize="words" placeholder="Ex.: Maria Silva"></label>
             <label>Tipo de imóvel
               <select name="tipo" required><option value="">Selecione</option><option>Casa</option><option>Apartamento</option><option>Sala/loja comercial</option><option>Galpão</option><option>Terreno/área</option><option>Outro</option></select>
             </label>
-            <label>Bairro/região em Manaus <input name="bairro" required></label>
-            <label>Área aproximada <input name="area" placeholder="Ex.: 180 m²"></label>
+            <label>Bairro/região em Manaus <input name="bairro" required minlength="2" maxlength="80" autocomplete="address-level3" autocapitalize="words" placeholder="Ex.: Ponta Negra"></label>
+            <label>Área aproximada <input name="area" type="text" data-area inputmode="numeric" autocomplete="off" placeholder="Ex.: 180 m²"><small>Digite só números. A unidade m² entra sozinha.</small></label>
             <label>Detalhes rápidos <textarea name="detalhes" rows="3" placeholder="Estado, quartos, vagas, documentação..."></textarea></label>
             <label class="consent"><input type="checkbox" name="consentimento" required> Autorizo a Nexo a me contatar sobre a avaliação.</label>
             <button class="button button-dark" type="submit">Pedir avaliação no WhatsApp</button>
