@@ -564,7 +564,19 @@ html, body { overflow-x: clip; }
   background: #efe3cb; color: #6b4a12; font-size: .78rem; font-weight: 850;
 }
 .fav-link { display: inline-flex; align-items: center; gap: .4rem; }
-.hero-search { grid-template-columns: minmax(220px,1.5fr) minmax(140px,.8fr) minmax(150px,.9fr) minmax(150px,.9fr) auto; }
+.hero-content { max-width: 980px; }
+.hero-search {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  grid-template-columns: minmax(0,1.45fr) minmax(0,.8fr) minmax(0,.85fr) minmax(0,.9fr) auto;
+}
+.hero-search label, .hero-search input, .hero-search select { min-width: 0; max-width: 100%; box-sizing: border-box; }
+@media (max-width: 1100px) {
+  .hero-search { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .hero-search .search-main { grid-column: 1 / -1; }
+  .hero-search .button { width: 100%; }
+}
 .hero-search input {
   width: 100%; min-width: 0; min-height: 44px; border: 1px solid rgba(255,255,255,.18);
   border-radius: 14px; background: rgba(255,255,255,.08); color: #fff; padding: .8rem .9rem;
