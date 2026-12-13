@@ -595,6 +595,8 @@ html, body { overflow-x: clip; }
 .footer-links a:hover { color: #fff; }
 .footer-credit {
   display: flex;
+  width: min(1180px, calc(100% - 40px));
+  margin-inline: auto;
   align-items: center;
   justify-content: center;
   gap: .35rem;
@@ -665,6 +667,7 @@ html, body { overflow-x: clip; }
 .capture-form p { margin: 0; color: var(--muted); }
 .capture-form .consent { display: flex; align-items: flex-start; gap: .6rem; letter-spacing: normal; text-transform: none; font-size: .92rem; color: var(--ink); }
 .capture-form .consent input { width: 20px; height: 20px; min-height: 20px; margin-top: .1rem; accent-color: var(--navy); }
+.advanced-grid small, .capture-form small { font-size: .78rem; font-weight: 600; letter-spacing: normal; text-transform: none; color: var(--muted); }
 .intent-contact { margin-top: 1.4rem; }
 
 @media (max-width: 1080px) {
