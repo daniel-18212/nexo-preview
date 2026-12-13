@@ -590,9 +590,22 @@ html, body { overflow-x: clip; }
 }
 .region-list a::before { content: "●"; color: var(--gold); margin-right: .4rem; }
 .contact-actions { display: flex; flex-wrap: wrap; gap: .7rem; justify-content: flex-end; }
-.footer-inner { grid-template-columns: 1fr auto auto; }
+.footer-inner { grid-template-columns: 1fr auto; padding-bottom: 2rem; }
 .footer-links { display: grid; gap: .45rem; color: rgba(255,255,255,.78); font-size: .92rem; }
 .footer-links a:hover { color: #fff; }
+.footer-credit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  padding: 1.1rem 0 6.5rem;
+  border-top: 1px solid rgba(255,255,255,.14);
+  text-align: center;
+  white-space: nowrap;
+  font-size: clamp(.62rem, 2.45vw, .92rem);
+}
+.footer-developer { display: inline-flex; align-items: center; gap: .3rem; }
+.footer-developer img { width: auto; height: 30px; object-fit: contain; }
 
 .property-card { transition: transform .22s ease, box-shadow .22s ease; }
 .property-card:hover { transform: translateY(-3px); box-shadow: 0 22px 48px rgba(16,35,63,.14); }
