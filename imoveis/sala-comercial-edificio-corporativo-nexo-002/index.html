@@ -34,11 +34,20 @@
           <span>Negócios e Oportunidades</span>
         </a>
         <nav class="nav" aria-label="Navegação principal">
-          <a href="../../index.html#sobre">Sobre</a>
-          <a href="../../catalogo/index.html">Catálogo</a>
-          <a href="../../index.html#como-trabalhamos">Como trabalhamos</a>
-          <a href="../../index.html#investimentos">Investimentos</a>
-          <a class="button button-dark" href="../../index.html#contato">Falar com a Nexo</a>
+          <details class="nav-menu">
+            <summary>Imóveis</summary>
+            <div class="nav-dropdown">
+              <a href="../../catalogo/index.html">Todos <span>4</span></a>
+              <a href="../../catalogo/index.html?categoria=residencial">Residencial <span>1</span></a>
+              <a href="../../catalogo/index.html?categoria=comercial">Comercial <span>1</span></a>
+              <a href="../../catalogo/index.html?categoria=industrial">Industrial <span>1</span></a>
+              <a href="../../catalogo/index.html?categoria=terrenos">Terrenos e áreas <span>1</span></a>
+            </div>
+          </details>
+          <a href="../../catalogo/index.html?favoritos=1" class="fav-link">Favoritos <span data-favorites-count>0</span></a>
+          <a href="../../anuncie/index.html">Anuncie</a>
+          <a href="../../anuncie/index.html#avaliacao">Avaliação</a>
+          <a class="button button-dark" href="../../index.html#contato">Contato</a>
         </nav>
       </div>
     </header>
@@ -46,7 +55,7 @@
 
     <main class="container">
       <nav class="breadcrumb" aria-label="Caminho de navegação">
-        <a href="../../index.html">Início</a> · <a href="../../catalogo/index.html">Catálogo</a> · NEXO-002
+        <a href="../../index.html">Início</a> · <a href="../../catalogo/index.html">Catálogo</a> · <a href="../../catalogo/index.html?categoria=comercial">Comercial</a> · NEXO-002
       </nav>
       <section class="property-hero">
         <div class="gallery-main">
@@ -57,15 +66,20 @@
           <div class="property-meta"><span>Comercial · Locação</span><span>NEXO-002</span></div>
           <h1>Sala comercial em edifício corporativo</h1>
           <p class="lead">Adrianópolis · Manaus · AM</p>
-          <div class="price" style="font-size:2rem">R$ 8.500/mês<small>valor demonstrativo</small></div>
+          <div class="price" style="font-size:2rem">R$ 8.500/mês<small>R$ 72/m²/mês</small></div>
           <ul class="detail-list">
             <li><span>Área</span><strong>118 m²</strong></li>
             <li><span>Finalidade</span><strong>Locação</strong></li>
             <li><span>Status</span><strong>Disponível</strong></li>
+            <li><span>Salas de reunião</span><strong>2</strong></li>
+<li><span>Banheiros</span><strong>2</strong></li>
+<li><span>Vagas</span><strong>3</strong></li>
+<li><span>Área privativa</span><strong>118 m²</strong></li>
+            <li><span>Condomínio (demo)</span><strong>R$ 1.450/mês</strong></li><li><span>IPTU mensal (demo)</span><strong>R$ 380/mês</strong></li><li class='cost-total'><span>Custo mensal estimado</span><strong>R$ 10.330/mês</strong></li>
           </ul>
           <div style="display:grid;gap:.7rem">
             <a class="button button-dark" href="https://wa.me/5592994451220?text=Ol%C3%A1%2C%20Nexo.%20Tenho%20interesse%20no%20im%C3%B3vel%20NEXO-002%20%E2%80%94%20Sala%20comercial%20em%20edif%C3%ADcio%20corporativo.">Tenho interesse neste imóvel</a>
-            <button class="button button-outline" type="button" data-share="Sala comercial em edifício corporativo · NEXO-002">Compartilhar imóvel</button>
+            <div class="panel-actions"><button class="button button-outline" type="button" data-favorite="NEXO-002" aria-pressed="false">♡ Favoritar</button><button class="button button-outline" type="button" data-share="Sala comercial em edifício corporativo · NEXO-002">Compartilhar</button></div>
           </div>
         </aside>
       </section>
@@ -85,45 +99,59 @@
       <section class="section">
         <div class="section-head">
           <div><span class="eyebrow">Continue explorando</span><h2>Outras oportunidades.</h2></div>
-          <p>Imóveis demonstrativos relacionados para apresentação do fluxo de navegação.</p>
+          <p>Semelhantes por segmento, finalidade e região, a partir da base demonstrativa.</p>
         </div>
         <div class="property-grid">
-    <article class="property-card" data-category="residencial" data-purpose="venda" data-neighborhood="ponta negra">
-      <a class="property-media" href="../../imoveis/casa-moderna-condominio-nexo-001/index.html" aria-label="Ver Casa moderna em condomínio">
-        <img src="../../media/optimized/demo/casa-800.webp" srcset="../../media/optimized/demo/casa-480.webp 480w, ../../media/optimized/demo/casa-800.webp 800w, ../../media/optimized/demo/casa-1200.webp 1200w, ../../media/optimized/demo/casa-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1920" height="1280" alt="Fachada demonstrativa de casa moderna em condomínio" loading="lazy" decoding="async">
-        <span class="badge badge-disponivel">Disponível</span>
-      </a>
-      <div class="property-body">
-        <div class="property-meta"><span>Residencial · Venda</span><span>NEXO-001</span></div>
-        <h3><a href="../../imoveis/casa-moderna-condominio-nexo-001/index.html">Casa moderna em condomínio</a></h3>
-        <p>Ponta Negra · Manaus · AM · 320 m²</p>
-        <p style="margin-top:.7rem">Residência contemporânea com integração entre áreas sociais, lazer privativo e acabamento de alto padrão.</p>
-        <div class="property-foot">
-          <div class="price">R$ 1.450.000<small>valor demonstrativo</small></div>
-          <a class="button button-outline" href="../../imoveis/casa-moderna-condominio-nexo-001/index.html">Ver imóvel</a>
+    <article class="property-card" data-code="NEXO-003" data-category="industrial" data-purpose="locacao" data-neighborhood="distrito industrial" data-search="nexo-003 galpão industrial com docas distrito industrial industrial locação galpão logística docas industrial pátio carretas docas pátio de manobra escritórios portaria" data-price="" data-area="2400" data-bedrooms="" data-bathrooms="" data-parking="10" data-features="docas|pátio de manobra|escritórios|portaria" data-featured="true">
+      <div class="property-media">
+        <a href="../../imoveis/galpao-industrial-distrito-nexo-003/index.html" aria-label="Ver Galpão industrial com docas"><img src="../../media/optimized/demo/galpao-800.webp" srcset="../../media/optimized/demo/galpao-480.webp 480w, ../../media/optimized/demo/galpao-800.webp 800w, ../../media/optimized/demo/galpao-1200.webp 1200w, ../../media/optimized/demo/galpao-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1920" height="1280" alt="Galpão industrial moderno em imagem demonstrativa" loading="lazy" decoding="async"></a>
+        <span class="badge badge-reservado">Reservado</span>
+        <span class="badge badge-purpose">Locação</span>
+        <div class="card-actions">
+          <button type="button" class="icon-button" data-favorite="NEXO-003" aria-label="Favoritar NEXO-003" aria-pressed="false">♡</button>
+          <button type="button" class="icon-button" data-share="Galpão industrial com docas · NEXO-003" data-share-url="../../imoveis/galpao-industrial-distrito-nexo-003/index.html" aria-label="Compartilhar NEXO-003">↗</button>
         </div>
       </div>
-    </article>
-    
-
-    <article class="property-card" data-category="industrial" data-purpose="locacao" data-neighborhood="distrito industrial">
-      <a class="property-media" href="../../imoveis/galpao-industrial-distrito-nexo-003/index.html" aria-label="Ver Galpão industrial com docas">
-        <img src="../../media/optimized/demo/galpao-800.webp" srcset="../../media/optimized/demo/galpao-480.webp 480w, ../../media/optimized/demo/galpao-800.webp 800w, ../../media/optimized/demo/galpao-1200.webp 1200w, ../../media/optimized/demo/galpao-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1920" height="1280" alt="Galpão industrial moderno em imagem demonstrativa" loading="lazy" decoding="async">
-        <span class="badge badge-reservado">Reservado</span>
-      </a>
       <div class="property-body">
-        <div class="property-meta"><span>Industrial · Locação</span><span>NEXO-003</span></div>
+        <div class="property-meta"><span>Industrial · Locação</span><span class="code-pill">NEXO-003</span></div>
         <h3><a href="../../imoveis/galpao-industrial-distrito-nexo-003/index.html">Galpão industrial com docas</a></h3>
-        <p>Distrito Industrial · Manaus · AM · 2.400 m²</p>
-        <p style="margin-top:.7rem">Estrutura para operação logística ou industrial, com pátio amplo e acesso para veículos de carga.</p>
+        <p>Distrito Industrial · Manaus · AM</p>
+        <div class="key-specs"><span>10 vagas</span><span>2.400 m²</span></div>
         <div class="property-foot">
           <div class="price">Sob consulta<small>condições demonstrativas</small></div>
           <a class="button button-outline" href="../../imoveis/galpao-industrial-distrito-nexo-003/index.html">Ver imóvel</a>
         </div>
       </div>
     </article>
+    
+
+    <article class="property-card" data-code="NEXO-001" data-category="residencial" data-purpose="venda" data-neighborhood="ponta negra" data-search="nexo-001 casa moderna em condomínio ponta negra residencial venda casa condomínio piscina suítes alto padrão 4 suítes área gourmet piscina 4 vagas" data-price="1450000" data-area="320" data-bedrooms="4" data-bathrooms="5" data-parking="4" data-features="4 suítes|área gourmet|piscina|4 vagas" data-featured="true">
+      <div class="property-media">
+        <a href="../../imoveis/casa-moderna-condominio-nexo-001/index.html" aria-label="Ver Casa moderna em condomínio"><img src="../../media/optimized/demo/casa-800.webp" srcset="../../media/optimized/demo/casa-480.webp 480w, ../../media/optimized/demo/casa-800.webp 800w, ../../media/optimized/demo/casa-1200.webp 1200w, ../../media/optimized/demo/casa-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1920" height="1280" alt="Fachada demonstrativa de casa moderna em condomínio" loading="lazy" decoding="async"></a>
+        <span class="badge badge-disponivel">Disponível</span>
+        <span class="badge badge-purpose">Venda</span>
+        <div class="card-actions">
+          <button type="button" class="icon-button" data-favorite="NEXO-001" aria-label="Favoritar NEXO-001" aria-pressed="false">♡</button>
+          <button type="button" class="icon-button" data-share="Casa moderna em condomínio · NEXO-001" data-share-url="../../imoveis/casa-moderna-condominio-nexo-001/index.html" aria-label="Compartilhar NEXO-001">↗</button>
+        </div>
+      </div>
+      <div class="property-body">
+        <div class="property-meta"><span>Residencial · Venda</span><span class="code-pill">NEXO-001</span></div>
+        <h3><a href="../../imoveis/casa-moderna-condominio-nexo-001/index.html">Casa moderna em condomínio</a></h3>
+        <p>Ponta Negra · Manaus · AM</p>
+        <div class="key-specs"><span>4 quartos</span><span>5 banhos</span><span>4 vagas</span><span>320 m²</span></div>
+        <div class="property-foot">
+          <div class="price">R$ 1.450.000<small>R$ 4.531/m²</small></div>
+          <a class="button button-outline" href="../../imoveis/casa-moderna-condominio-nexo-001/index.html">Ver imóvel</a>
+        </div>
+      </div>
+    </article>
     </div>
       </section>
+      <div class="mobile-cta" aria-label="Ações rápidas do imóvel">
+        <div><strong>R$ 8.500/mês</strong><span>NEXO-002</span></div>
+        <a class="button button-gold" href="https://wa.me/5592994451220?text=Ol%C3%A1%2C%20Nexo.%20Tenho%20interesse%20no%20im%C3%B3vel%20NEXO-002%20%E2%80%94%20Sala%20comercial%20em%20edif%C3%ADcio%20corporativo." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
     </main>
     
 
@@ -133,6 +161,12 @@
           <strong>Nexo</strong>
           <span>Negócios e Oportunidades · Manaus · AM</span>
         </div>
+        <nav class="footer-links" aria-label="Links rápidos">
+          <a href="../../catalogo/index.html">Catálogo</a>
+          <a href="../../anuncie/index.html">Anuncie seu imóvel</a>
+          <a href="../../anuncie/index.html#avaliacao">Avaliação</a>
+          <a href="../../galpoes-para-alugar-em-manaus/index.html">Galpões em Manaus</a>
+        </nav>
         <div class="footer-credit">
           © Nexo Negócios e Oportunidades<br>
           Desenvolvido por <a href="https://daniel-18212.github.io/pagina-intelisense/" target="_blank" rel="noopener noreferrer">InteliSense AM</a>
