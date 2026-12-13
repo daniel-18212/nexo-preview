@@ -385,7 +385,7 @@ a { color: inherit; text-decoration: none; }
 .specialist-points li { padding-left: 1.4rem; position: relative; }
 .specialist-points li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
 .map-card { position: relative; overflow: hidden; min-height: 520px; border-radius: 32px; background: var(--navy); box-shadow: var(--shadow); }
-.map-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 28% 18%; }
+.map-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 34% 0%; }
 .map-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,17,32,.72), rgba(7,17,32,.08) 48%, rgba(7,17,32,.72)); }
 .map-overlay { position: absolute; z-index: 1; inset: 0; display: flex; flex-direction: column; padding: clamp(1.6rem, 4vw, 2.6rem); color: #fff; }
 .map-overlay p { max-width: 34rem; margin: .9rem 0 0; color: rgba(255,255,255,.9); line-height: 1.55; }
