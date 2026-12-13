@@ -276,7 +276,8 @@ a { color: inherit; text-decoration: none; }
   padding: 2rem;
   box-shadow: 0 14px 36px rgba(16, 35, 63, .08);
 }
-.property-panel h1 { margin: .7rem 0; font-size: clamp(2rem, 4vw, 3.3rem); line-height: 1.02; letter-spacing: -.04em; }
+.property-panel { min-width: 0; overflow: hidden; }
+.property-panel h1 { margin: .7rem 0; font-size: clamp(1.85rem, 3.2vw, 3rem); line-height: 1.05; letter-spacing: -.04em; overflow-wrap: break-word; text-wrap: balance; }
 .detail-list { list-style: none; padding: 0; margin: 1.5rem 0; }
 .detail-list li { display: flex; justify-content: space-between; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--line); }
 .detail-list span { color: var(--muted); }

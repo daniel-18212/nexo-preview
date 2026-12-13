@@ -2,10 +2,9 @@ const normalize = (value = '') => value.toLowerCase().normalize('NFD').replace(/
 const onlyDigits = (value = '') => value.replace(/\D/g, '');
 const parseCurrency = (value = '') => {
   const cleaned = String(value).replace(/[^\d,]/g, '');
-  if (!cleaned) return null;
+  if (!onlyDigits(cleaned)) return null;
   const [integerPart, decimalPart = ''] = cleaned.split(',');
   const integer = onlyDigits(integerPart).replace(/^0+(?=\d)/, '').slice(0, 12);
-  if (!integer && !decimalPart) return null;
   return Number(`${integer || '0'}.${onlyDigits(decimalPart).slice(0, 2).padEnd(2, '0')}`);
 };
 const formatCurrency = (value = '') => {
@@ -13,12 +12,21 @@ const formatCurrency = (value = '') => {
   if (amount === null) return '';
   return amount.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 };
+const formatCurrencyWhileTyping = (value = '') => {
+  const cleaned = String(value).replace(/[^\d,]/g, '');
+  if (!onlyDigits(cleaned)) return '';
+  const [integerPart, decimalPart] = cleaned.split(',');
+  const integer = onlyDigits(integerPart).replace(/^0+(?=\d)/, '').slice(0, 12) || '0';
+  const grouped = Number(integer).toLocaleString('pt-BR');
+  if (decimalPart === undefined) return `R$ ${grouped}`;
+  return `R$ ${grouped},${onlyDigits(decimalPart).slice(0, 2)}`;
+};
 const currencyValue = (value = '') => {
   const amount = parseCurrency(value);
   return amount === null ? '' : String(amount);
 };
 document.querySelectorAll('[data-currency]').forEach((input) => {
-  input.addEventListener('input', () => { input.value = formatCurrency(input.value); });
+  input.addEventListener('input', () => { input.value = formatCurrencyWhileTyping(input.value); });
   input.addEventListener('blur', () => { input.value = formatCurrency(input.value); });
 });
 document.querySelectorAll('[data-area]').forEach((input) => {
