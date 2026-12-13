@@ -385,24 +385,26 @@ a { color: inherit; text-decoration: none; }
 .specialist-points li { padding-left: 1.4rem; position: relative; }
 .specialist-points li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
 .map-card { position: relative; overflow: hidden; min-height: 520px; border-radius: 32px; background: var(--navy); box-shadow: var(--shadow); }
-.map-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.map-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,17,32,.58), transparent 45%, rgba(7,17,32,.35)); }
-.map-overlay { position: absolute; z-index: 1; inset: 0; padding: clamp(1.6rem, 4vw, 2.6rem); color: #fff; }
+.map-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 28% 18%; }
+.map-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,17,32,.72), rgba(7,17,32,.08) 48%, rgba(7,17,32,.72)); }
+.map-overlay { position: absolute; z-index: 1; inset: 0; display: flex; flex-direction: column; padding: clamp(1.6rem, 4vw, 2.6rem); color: #fff; }
+.map-overlay p { max-width: 34rem; margin: .9rem 0 0; color: rgba(255,255,255,.9); line-height: 1.55; }
 .map-overlay h3 { margin: .7rem 0 0; font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.05; letter-spacing: -.04em; }
-.map-pins span {
-  position: absolute;
-  transform: translate(-50%, -50%);
+.region-list { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: auto; }
+.region-list span {
   border: 1px solid rgba(255,255,255,.35);
   border-radius: 999px;
-  background: rgba(7,22,38,.78);
+  background: rgba(7,22,38,.82);
   color: #fff;
-  padding: .45rem .75rem;
+  padding: .5rem .8rem;
   font-size: .82rem;
   font-weight: 800;
   white-space: nowrap;
   backdrop-filter: blur(10px);
 }
-.map-pins span::before { content: "●"; color: var(--gold); margin-right: .4rem; }
+.region-list span::before { content: "●"; color: var(--gold); margin-right: .4rem; }
+.map-overlay .image-credit { margin-top: .8rem; font-size: .72rem; line-height: 1.4; color: rgba(255,255,255,.82); }
+.image-credit a { color: #fff; text-decoration: underline; text-underline-offset: .18em; }
 
 @media (max-width: 900px) {
   .hero-search { grid-template-columns: 1fr 1fr; }
@@ -413,7 +415,7 @@ a { color: inherit; text-decoration: none; }
   .hero-search { grid-template-columns: 1fr; }
   .trust-strip { grid-template-columns: 1fr; }
   .map-card { min-height: 440px; }
-  .map-pins span { font-size: .72rem; }
+  .region-list span { font-size: .72rem; }
 }
 
 .whatsapp-float {
@@ -534,9 +536,7 @@ html, body { overflow-x: clip; }
   .contact-card { grid-template-columns: 1fr; }
   .contact-card .button { width: 100%; }
   .map-card { min-height: 420px; }
-  .map-pins span { max-width: calc(100vw - 64px); }
-  .map-pins span:first-child { transform: translate(-12%, -50%); }
-  .map-pins span:last-child { transform: translate(-88%, -50%); }
+  .region-list span { max-width: calc(100vw - 64px); }
   .gallery-main { min-height: 320px; }
   .property-panel { padding: 1.35rem; }
 }
