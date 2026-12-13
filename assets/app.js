@@ -1,4 +1,34 @@
 const normalize = (value = '') => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+const onlyDigits = (value = '') => value.replace(/\D/g, '');
+const parseCurrency = (value = '') => {
+  const cleaned = String(value).replace(/[^\d,]/g, '');
+  if (!cleaned) return null;
+  const [integerPart, decimalPart = ''] = cleaned.split(',');
+  const integer = onlyDigits(integerPart).replace(/^0+(?=\d)/, '').slice(0, 12);
+  if (!integer && !decimalPart) return null;
+  return Number(`${integer || '0'}.${onlyDigits(decimalPart).slice(0, 2).padEnd(2, '0')}`);
+};
+const formatCurrency = (value = '') => {
+  const amount = parseCurrency(value);
+  if (amount === null) return '';
+  return amount.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+};
+const currencyValue = (value = '') => {
+  const amount = parseCurrency(value);
+  return amount === null ? '' : String(amount);
+};
+document.querySelectorAll('[data-currency]').forEach((input) => {
+  input.addEventListener('input', () => { input.value = formatCurrency(input.value); });
+  input.addEventListener('blur', () => { input.value = formatCurrency(input.value); });
+});
+document.querySelectorAll('[data-area]').forEach((input) => {
+  const formatArea = () => {
+    const digits = onlyDigits(input.value).replace(/^0+(?=\d)/, '').slice(0, 9);
+    input.value = digits ? `${Number(digits).toLocaleString('pt-BR')} m²` : '';
+  };
+  input.addEventListener('input', formatArea);
+  input.addEventListener('blur', formatArea);
+});
 const FAVORITES_KEY = 'nexo:favoritos';
 const getFavorites = () => {
   try { return new Set(JSON.parse(localStorage.getItem(FAVORITES_KEY) || '[]')); }
@@ -142,7 +172,7 @@ if (grid) {
 
   function syncInputs() {
     els.q.value = state.q; els.purpose.value = state.purpose; els.region.value = state.region;
-    els.price.value = state.price; els.area.value = state.area; els.bedrooms.value = state.bedrooms;
+    els.price.value = state.price ? Number(state.price).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : ''; els.area.value = state.area; els.bedrooms.value = state.bedrooms;
     els.bathrooms.value = state.bathrooms; els.parking.value = state.parking;
     document.querySelectorAll('[data-feature-filter]').forEach((input) => { input.checked = state.features.has(input.value); });
   }
@@ -157,7 +187,8 @@ if (grid) {
   els.region.addEventListener('change', () => { state.region = normalize(els.region.value); apply(); });
   els.sort.addEventListener('change', () => { state.sort = els.sort.value; apply(); });
   els.favorites.addEventListener('click', () => { state.favoritesOnly = !state.favoritesOnly; apply(); });
-  [['price', els.price], ['area', els.area], ['bedrooms', els.bedrooms], ['bathrooms', els.bathrooms], ['parking', els.parking]]
+  els.price.addEventListener('input', () => { state.price = currencyValue(els.price.value); apply(); });
+  [['area', els.area], ['bedrooms', els.bedrooms], ['bathrooms', els.bathrooms], ['parking', els.parking]]
     .forEach(([key, el]) => el.addEventListener('input', () => { state[key] = el.value; apply(); }));
   document.querySelectorAll('[data-feature-filter]').forEach((input) => input.addEventListener('change', () => {
     input.checked ? state.features.add(input.value) : state.features.delete(input.value);
