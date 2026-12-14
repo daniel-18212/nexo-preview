@@ -843,3 +843,15 @@ img, video, iframe { max-width: 100%; }
   .investment-copy { padding: 1.4rem 1.05rem; }
   .investment > img { height: 210px; }
 }
+
+/* Foto real do corretor responsável */
+.broker-photo {
+  display: block;
+  width: clamp(132px, 34vw, 176px);
+  height: clamp(132px, 34vw, 176px);
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--gold);
+  box-shadow: 0 18px 42px rgba(0,0,0,.28);
+  margin-bottom: 1.4rem;
+}
