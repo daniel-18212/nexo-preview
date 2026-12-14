@@ -605,10 +605,15 @@ html, body { overflow-x: clip; }
   border-top: 1px solid rgba(255,255,255,.14);
   text-align: center;
   white-space: nowrap;
-  font-size: clamp(.62rem, 2.45vw, .92rem);
+  /* Sem piso alto: em 360px o piso de .62rem estourava a largura e cortava as pontas. */
+  font-size: clamp(.5rem, 2.45vw, .92rem);
 }
 .footer-developer { display: inline-flex; align-items: center; gap: .3rem; }
 .footer-developer img { width: auto; height: 30px; object-fit: contain; }
+@media (max-width: 560px) {
+  .footer-credit { width: calc(100% - 24px); gap: .25rem; }
+  .footer-developer img { height: 24px; }
+}
 
 .property-card { transition: transform .22s ease, box-shadow .22s ease; }
 .property-card:hover { transform: translateY(-3px); box-shadow: 0 22px 48px rgba(16,35,63,.14); }
@@ -779,4 +784,62 @@ html, body { overflow-x: clip; }
   .about-areas a { min-height: 0; padding: 1.15rem 0; border-right: 0; border-bottom: 1px solid rgba(255,255,255,.14); }
   .about-areas a:last-child { border-bottom: 0; }
   .about-areas em { margin-top: .35rem; }
+}
+
+/* Correção mobile integral após captura no Galaxy S23 (2026-12-13).
+   Causa raiz: itens de grade com min-width automático e eyebrow longo
+   empurravam a coluna além da tela; overflow-x apenas escondia o corte. */
+*, *::before, *::after { min-width: 0; }
+img, video, iframe { max-width: 100%; }
+.eyebrow { max-width: 100%; flex-wrap: wrap; }
+.investment, .investment-copy, .specialist-grid, .steps-grid, .section-head { min-width: 0; }
+.investment-copy h2, .specialist-card h2, .section h2 { overflow-wrap: break-word; text-wrap: balance; }
+.investment > img { display: block; width: 100%; max-width: 100%; }
+@media (max-width: 700px) {
+  .container { width: calc(100% - 28px); max-width: calc(100% - 28px); }
+  .section { padding: 44px 0; }
+  .section h2, .investment-copy h2, .specialist-card h2, .about-band h2 {
+    font-size: clamp(1.75rem, 8.4vw, 2.25rem);
+    line-height: 1.08;
+  }
+  .hero h1 { font-size: clamp(2.15rem, 11vw, 3rem); line-height: 1.02; }
+  .catalog-title { font-size: clamp(2rem, 10vw, 2.7rem); line-height: 1.04; }
+  .eyebrow { font-size: .68rem; letter-spacing: .11em; line-height: 1.45; }
+  .eyebrow::before { width: 24px; flex: 0 0 24px; }
+  .investment { grid-template-columns: minmax(0, 1fr); border-radius: 26px; }
+  .investment-copy { padding: 1.6rem 1.25rem; }
+  .investment-copy p { font-size: .98rem; line-height: 1.6; }
+  .investment-copy .button { width: 100%; justify-content: center; white-space: normal; text-align: center; }
+  .investment > img { height: 240px; min-height: 0; aspect-ratio: 16 / 10; object-fit: cover; }
+  .specialist-card, .contact-card, .capture-form { padding: 1.5rem 1.2rem; border-radius: 26px; }
+  .steps-image { min-height: 300px; }
+  .category-card { min-height: 300px; }
+  .property-body { padding: 1.15rem; }
+  .property-body h3 { font-size: 1.3rem; }
+  .price { font-size: 1.18rem; }
+  .map-card { min-height: 340px; }
+  .region-list { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .region-list a { white-space: normal; }
+  .catalog-toolbar, .advanced-filters { border-radius: 20px; }
+  .catalog-toolbar input, .catalog-toolbar select, .advanced-grid input,
+  .capture-form input, .capture-form select, .capture-form textarea,
+  .hero-search input, .hero-search select { font-size: 16px; }
+  .results-bar, .active-chips { max-width: 100%; }
+  .mobile-cta { margin-bottom: 5.75rem; }
+  .mobile-cta .button { flex: 0 0 auto; padding-inline: .95rem; }
+  .whatsapp-float { right: 14px; bottom: 14px; width: 52px; height: 52px; }
+  .footer-inner { gap: 1.2rem; }
+  .footer-brand strong { font-size: 1.65rem; }
+}
+@media (max-width: 400px) {
+  .header-inner { min-height: 64px; gap: .55rem; }
+  .brand strong { font-size: 1.28rem; }
+  .nav { gap: .5rem; }
+  .nav .button { padding: .62rem .72rem; font-size: .82rem; }
+  .hero-content { padding: 1.35rem 1rem; }
+  .hero-actions { display: grid; grid-template-columns: 1fr; }
+  .hero-actions .button { width: 100%; justify-content: center; }
+  .trust-strip div { padding: 1rem 1.1rem; }
+  .investment-copy { padding: 1.4rem 1.05rem; }
+  .investment > img { height: 210px; }
 }
